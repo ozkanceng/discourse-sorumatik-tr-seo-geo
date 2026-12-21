@@ -1,0 +1,133 @@
+/* ==========================================================================
+   sorumatik.co — Mobile CLS Stabilization & Zero-CLS Semantic H1
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("https://sorumatik.co/fonts/InterVariable.woff2?v=0.0.19") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter-Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://sorumatik.co/fonts/JetBrainsMono-Regular.woff2?v=0.0.19") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://sorumatik.co/fonts/JetBrainsMono-Bold.woff2?v=0.0.19") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-family: "Inter", "Inter-Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Visually hidden accessible H1 on discovery/category pages (0px CLS) */
+#main-outlet .list-controls .container > h1.sorm-seo-h1 {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media screen and (max-width: 767px) {
+  #main-outlet-wrapper {
+    overflow-x: clip;
+  }
+
+  .discovery-list-container-top-outlet.discourse-adplugin,
+  .topic-above-post-stream-outlet.discourse-adplugin,
+  .topic-above-suggested-outlet.discourse-adplugin {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(328px, auto) !important;
+    align-content: start !important;
+    margin: 8px 0 !important;
+    contain: layout style !important;
+  }
+
+  .ad-connector {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(308px, auto) !important;
+    align-content: start !important;
+    margin: 8px 0 !important;
+    contain: layout style !important;
+  }
+
+  .discovery-list-container-top-outlet.discourse-adplugin > *,
+  .topic-above-post-stream-outlet.discourse-adplugin > *,
+  .topic-above-suggested-outlet.discourse-adplugin > *,
+  .ad-connector > * {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .google-adsense[class*="adsense-"] {
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    box-sizing: border-box !important;
+    contain: layout style !important;
+  }
+
+  .google-adsense-label {
+    height: 18px !important;
+    line-height: 18px !important;
+    margin: 0 0 6px 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .google-adsense-label h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+    line-height: 18px !important;
+  }
+
+  .google-adsense[class*="adsense-"]:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+    display: block !important;
+    visibility: hidden !important;
+  }
+
+  .topic-list .main-link .tli-middle-section .topic-image--adaptive {
+    aspect-ratio: 16 / 9;
+    min-height: 180px;
+    max-height: 220px;
+    contain: layout paint;
+    overflow: hidden;
+  }
+
+  .topic-list .main-link .tli-middle-section .topic-image--adaptive .topic-image__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .promoter-icon {
+    width: 58px !important;
+    height: 58px !important;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+}
