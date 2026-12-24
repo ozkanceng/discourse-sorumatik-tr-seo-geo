@@ -130,4 +130,28 @@
     aspect-ratio: 1 / 1;
     flex-shrink: 0;
   }
+
+  /* Stabilize paginated deep-links (/t/.../2, /3, /4) and /login mobile CLS */
+  .post-stream,
+  .topic-post,
+  #topic-title {
+    overflow-anchor: auto;
+  }
+
+  .post-stream .ad-connector,
+  .topic-post .ad-connector {
+    min-height: 308px !important;
+    contain: layout style !important;
+  }
+
+  .topic-body .cooked img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .login-page .login-body,
+  #login-form {
+    min-height: 320px;
+    contain: layout style;
+  }
 }

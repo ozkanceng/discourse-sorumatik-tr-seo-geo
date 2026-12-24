@@ -22,6 +22,7 @@ const CATEGORY_GEO_GUIDES = {
       { text: "TYT Matematik İlk 12 Konu", url: "https://blog.sorumatik.co/tyt-matematik-ilk-12-konu-soru-dagilimi/" },
       { text: "YKS Puan ve Sıralama Hesaplama", url: "https://blog.sorumatik.co/yks-tyt-ayt-ydt-puan-hesaplama-ve-siralama-hesaplama/" },
       { text: "Trigonometrik Oranlar Problemleri", url: "https://blog.sorumatik.co/trigonometrik-oranlar-problemleri-cozumlu-sorular/" },
+      { text: "2026–2027 Türkiye Öğrenci Soru Analizi (Veri Raporu)", url: "https://blog.sorumatik.co/turkiye-ogrenci-soru-analizi-2026-2027-sorumatik-veri-raporu/" },
     ],
     faqs: [
       { q: "2027 YKS (TYT-AYT-YDT) ne zaman yapılacak?", a: "ÖSYM 2027 sınav takvimine göre TYT 19 Haziran 2027 Cumartesi, AYT ve YDT 20 Haziran 2027 Pazar günü yapılacaktır. Başvurular 4 Şubat – 2 Mart 2027 tarihleri arasında alınacaktır." },
@@ -37,6 +38,7 @@ const CATEGORY_GEO_GUIDES = {
       { text: "LGS Puan ve Yüzdelik Dilim Hesaplama", url: "https://blog.sorumatik.co/lgs-puan-ve-yuzdelik-dilim-hesaplama-meb/" },
       { text: "2027 LGS Geri Sayım Sayacı", url: "https://blog.sorumatik.co/lgs-2027-sayac-lgs-2027-ne-zaman-geri-sayim/" },
       { text: "LGS Konuları ve Soru Dağılımı (MEB)", url: "https://blog.sorumatik.co/lgs-konulari-ve-soru-dagilimlari-pdf-meb/" },
+      { text: "2026–2027 Türkiye Öğrenci Soru Analizi (Veri Raporu)", url: "https://blog.sorumatik.co/turkiye-ogrenci-soru-analizi-2026-2027-sorumatik-veri-raporu/" },
     ],
     faqs: [
       { q: "LGS'de hangi derslerden kaç soru sorulur?", a: "LGS Sözel bölümde 50 soru (Türkçe 20, İnkılap 10, Din Kültürü 10, Yabancı Dil 10), Sayısal bölümde 40 soru (Matematik 20, Fen Bilimleri 20) olmak üzere toplam 90 soru sorulur." },
@@ -317,9 +319,17 @@ function normalizeQaPageSchema() {
   });
 }
 
+const scheduleIdle = (fn) => {
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(fn, { timeout: 600 });
+  } else {
+    setTimeout(fn, 1);
+  }
+};
+
 export default apiInitializer("1.8.0", (api) => {
   api.onPageChange(() => {
-    requestAnimationFrame(() => {
+    scheduleIdle(() => {
       enhanceDiscoveryH1AndCategorySchema();
       normalizeQaPageSchema();
     });
