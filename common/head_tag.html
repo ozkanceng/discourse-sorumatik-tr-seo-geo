@@ -18,9 +18,9 @@
     document.head.appendChild(s);
   }
 
-  var events = ["pointerdown", "keydown", "touchstart", "scroll"];
+  var events = ["pointerdown", "keydown", "touchstart", "scroll", "mousemove"];
   var opts = { passive: true, once: true };
   events.forEach(function (ev) { window.addEventListener(ev, loadGtag, opts); });
-  setTimeout(loadGtag, 5000);
+  window.addEventListener("load", function () { setTimeout(loadGtag, 12000); }, { once: true });
 })();
 </script>
