@@ -328,7 +328,16 @@ const scheduleIdle = (fn) => {
 };
 
 export default apiInitializer("1.8.0", (api) => {
-  api.onPageChange(() => {
+  let isFirstPageView = true;
+  api.onPageChange((url, title) => {
+    if (isFirstPageView) {
+      isFirstPageView = false;
+    } else if (typeof window.gtag === "function") {
+      window.gtag("event", "page_view", {
+        page_path: url || window.location.pathname + window.location.search,
+        page_title: title || document.title,
+      });
+    }
     scheduleIdle(() => {
       enhanceDiscoveryH1AndCategorySchema();
       normalizeQaPageSchema();
